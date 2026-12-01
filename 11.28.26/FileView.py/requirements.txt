@@ -1,0 +1,10 @@
+
+customtkinter
+pandas
+openpyxl
+xlrd
+pymupdf
+pillow
+py7zr
+rarfile
+python-docx
