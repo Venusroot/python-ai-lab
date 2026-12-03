@@ -1,0 +1,794 @@
+import streamlit as st
+import pandas as pd
+
+
+# ============================================================
+# CONFIGURAÇÃO DA PÁGINA
+# ============================================================
+
+def configurar_pagina():
+    """Configura o layout e as informações da página."""
+
+    st.set_page_config(
+        page_title="App do Instrutor",
+        page_icon="🚀",
+        layout="wide",
+        initial_sidebar_state="expanded"
+    )
+
+    st.title("🚀 Demonstração Profissional")
+    st.subheader("Mídias, Interatividade e Tabelas")
+    st.markdown("---")
+
+
+# ============================================================
+# SEÇÃO DE MÍDIAS
+# ============================================================
+
+def secao_midia():
+    """Exibe imagens, áudio e vídeos organizados em abas."""
+
+    st.header("📺 Galeria de Mídia")
+
+    tab_img, tab_audio, tab_video = st.tabs(
+        [
+            "🖼️ Imagens",
+            "🎧 Áudio",
+            "🎥 Vídeos"
+        ]
+    )
+
+    # --------------------------------------------------------
+    # IMAGENS
+    # --------------------------------------------------------
+
+    with tab_img:
+
+        st.subheader("🖼️ Controle de Imagens")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            st.write("### Largura fixa")
+
+            try:
+                st.image(
+                    "01.jpg",
+                    width=250
+                )
+
+            except Exception:
+                st.warning(
+                    "⚠️ Arquivo '01.jpg' não encontrado."
+                )
+
+        with col2:
+
+            st.write("### Imagem responsiva")
+
+            try:
+                st.image(
+                    "01.jpg",
+                    use_container_width=True
+                )
+
+            except Exception:
+                st.warning(
+                    "⚠️ Arquivo '01.jpg' não encontrado."
+                )
+
+        st.divider()
+
+        st.write("### Imagem centralizada")
+
+        esquerda, centro, direita = st.columns(
+            [1, 2, 1]
+        )
+
+        with centro:
+
+            try:
+                st.image(
+                    "01.jpg",
+                    use_container_width=True
+                )
+
+            except Exception:
+                st.warning(
+                    "⚠️ Arquivo '01.jpg' não encontrado."
+                )
+
+
+    # --------------------------------------------------------
+    # ÁUDIO
+    # --------------------------------------------------------
+
+    with tab_audio:
+
+        st.subheader("🎧 Player de Áudio")
+
+        col1, col2, col3 = st.columns(
+            [1, 2, 1]
+        )
+
+        with col2:
+
+            try:
+
+                st.audio(
+                    "house_lo.mp3"
+                )
+
+            except Exception:
+
+                st.warning(
+                    "⚠️ Arquivo 'house_lo.mp3' não encontrado."
+                )
+
+        st.info(
+            "O áudio está centralizado utilizando colunas."
+        )
+
+
+    # --------------------------------------------------------
+    # VÍDEOS
+    # --------------------------------------------------------
+
+    with tab_video:
+
+        st.subheader("🎥 Galeria de Vídeos")
+
+        # Vídeo grande
+
+        st.write("### Vídeo grande")
+
+        col1, col2, col3 = st.columns(
+            [1, 8, 1]
+        )
+
+        with col2:
+
+            try:
+
+                st.video(
+                    "trailer.mp4"
+                )
+
+            except Exception:
+
+                st.warning(
+                    "⚠️ Arquivo 'trailer.mp4' não encontrado."
+                )
+
+
+        st.divider()
+
+
+        # Vídeo pequeno
+
+        st.write("### Vídeo menor")
+
+        col1, col2, col3 = st.columns(
+            [2, 4, 2]
+        )
+
+        with col2:
+
+            try:
+
+                st.video(
+                    "trailer.mp4"
+                )
+
+            except Exception:
+
+                st.warning(
+                    "⚠️ Arquivo 'trailer.mp4' não encontrado."
+                )
+
+
+# ============================================================
+# SEÇÃO DE CONTROLES
+# ============================================================
+
+def secao_controles():
+    """Exibe componentes interativos do Streamlit."""
+
+    st.header("🎮 Controles e Interatividade")
+
+    col_esq, col_dir = st.columns(2)
+
+
+    # --------------------------------------------------------
+    # COLUNA ESQUERDA
+    # --------------------------------------------------------
+
+    with col_esq:
+
+        st.subheader("Seleções Simples")
+
+        aceito = st.checkbox(
+            "Eu aceito os termos"
+        )
+
+        planeta = st.radio(
+            "Escolha seu planeta destino:",
+            [
+                "Marte",
+                "Vênus",
+                "Terra"
+            ]
+        )
+
+        if st.button(
+            "🚀 Processar",
+            use_container_width=True
+        ):
+
+            if aceito:
+
+                st.success(
+                    f"✅ Processado com sucesso!\n\n"
+                    f"Destino escolhido: {planeta}"
+                )
+
+            else:
+
+                st.warning(
+                    "⚠️ Você precisa aceitar os termos."
+                )
+
+
+    # --------------------------------------------------------
+    # COLUNA DIREITA
+    # --------------------------------------------------------
+
+    with col_dir:
+
+        st.subheader("Seleções Avançadas")
+
+        observacao = st.selectbox(
+            "Selecione para observação:",
+            [
+                "Júpiter",
+                "Netuno",
+                "Marte"
+            ]
+        )
+
+        visita = st.multiselect(
+            "Planetas para visitação:",
+            [
+                "Terra",
+                "Saturno",
+                "Netuno",
+                "Marte"
+            ]
+        )
+
+        nivel = st.select_slider(
+            "Nível de exploração:",
+            options=[
+                "Iniciante",
+                "Intermediário",
+                "Avançado"
+            ]
+        )
+
+        st.info(
+            f"""
+            🪐 **Observação:** {observacao}
+
+            🚀 **Nível:** {nivel}
+
+            🌎 **Quantidade selecionada:** {len(visita)}
+            """
+        )
+
+
+# ============================================================
+# SEÇÃO DE TABELAS
+# ============================================================
+
+def secao_tabelas():
+    """Gerencia visualização, adição, edição e download de dados."""
+
+    st.header("📊 Gerenciamento de Tabelas")
+
+
+    # --------------------------------------------------------
+    # CRIAÇÃO INICIAL DOS DADOS
+    # --------------------------------------------------------
+
+    if "tabela_planetas" not in st.session_state:
+
+        dados_iniciais = {
+            "Planeta": [
+                "Mercúrio",
+                "Vênus",
+                "Terra",
+                "Marte",
+                "Júpiter"
+            ],
+
+            "Tipo": [
+                "Rochoso",
+                "Rochoso",
+                "Rochoso",
+                "Rochoso",
+                "Gasoso"
+            ],
+
+            "Distância do Sol (milhões km)": [
+                57.9,
+                108.2,
+                149.6,
+                227.9,
+                778.5
+            ],
+
+            "Explorado": [
+                "Sim",
+                "Sim",
+                "Sim",
+                "Sim",
+                "Parcialmente"
+            ]
+        }
+
+
+        st.session_state.tabela_planetas = pd.DataFrame(
+            dados_iniciais
+        )
+
+
+    # --------------------------------------------------------
+    # CRIAÇÃO DAS ABAS
+    # --------------------------------------------------------
+
+    (
+        aba_visualizar,
+        aba_adicionar,
+        aba_editar,
+        aba_download
+    ) = st.tabs(
+        [
+            "👀 Visualizar",
+            "➕ Adicionar",
+            "✏️ Editar",
+            "📥 Download"
+        ]
+    )
+
+
+    # ========================================================
+    # ABA VISUALIZAR
+    # ========================================================
+
+    with aba_visualizar:
+
+        st.subheader("👀 Visualizar Dados")
+
+        pesquisa = st.text_input(
+            "🔍 Pesquisar planeta:"
+        )
+
+
+        # Cria uma cópia para evitar alterações
+        # nos dados originais
+
+        df_filtrado = (
+            st.session_state
+            .tabela_planetas
+            .copy()
+        )
+
+
+        # ----------------------------------------------------
+        # FILTRO DE PESQUISA
+        # ----------------------------------------------------
+
+        if pesquisa:
+
+            df_filtrado = df_filtrado[
+                df_filtrado["Planeta"]
+                .astype(str)
+                .str
+                .contains(
+                    pesquisa,
+                    case=False,
+                    na=False
+                )
+            ]
+
+
+        # ----------------------------------------------------
+        # EXIBIÇÃO DA TABELA
+        # ----------------------------------------------------
+
+        st.dataframe(
+            df_filtrado,
+            use_container_width=True,
+            hide_index=True
+        )
+
+
+        # ----------------------------------------------------
+        # MÉTRICAS
+        # ----------------------------------------------------
+
+        st.divider()
+
+        col1, col2, col3 = st.columns(3)
+
+
+        with col1:
+
+            st.metric(
+                "Total de Registros",
+                len(df_filtrado)
+            )
+
+
+        with col2:
+
+            if not df_filtrado.empty:
+
+                planetas_rochosos = len(
+                    df_filtrado[
+                        df_filtrado["Tipo"]
+                        == "Rochoso"
+                    ]
+                )
+
+            else:
+
+                planetas_rochosos = 0
+
+
+            st.metric(
+                "Planetas Rochosos",
+                planetas_rochosos
+            )
+
+
+        with col3:
+
+            if not df_filtrado.empty:
+
+                distancia_media = (
+                    df_filtrado[
+                        "Distância do Sol (milhões km)"
+                    ]
+                    .mean()
+                )
+
+                valor_media = (
+                    f"{distancia_media:.1f} milhões km"
+                )
+
+            else:
+
+                valor_media = "Sem dados"
+
+
+            st.metric(
+                "Distância Média",
+                valor_media
+            )
+
+
+    # ========================================================
+    # ABA ADICIONAR
+    # ========================================================
+
+    with aba_adicionar:
+
+        st.subheader("➕ Adicionar Novo Planeta")
+
+
+        # ----------------------------------------------------
+        # FORMULÁRIO
+        # ----------------------------------------------------
+
+        with st.form("form_adicionar_planeta"):
+
+            nome = st.text_input(
+                "Nome do planeta"
+            )
+
+            tipo = st.selectbox(
+                "Tipo",
+                [
+                    "Rochoso",
+                    "Gasoso",
+                    "Anão"
+                ]
+            )
+
+            distancia = st.number_input(
+                "Distância do Sol (milhões km)",
+                min_value=0.0,
+                step=0.1
+            )
+
+            explorado = st.selectbox(
+                "Explorado?",
+                [
+                    "Sim",
+                    "Não",
+                    "Parcialmente"
+                ]
+            )
+
+
+            enviar = st.form_submit_button(
+                "➕ Adicionar Planeta",
+                use_container_width=True
+            )
+
+
+        # ----------------------------------------------------
+        # ADICIONAR DADOS
+        # ----------------------------------------------------
+
+        if enviar:
+
+            if nome.strip():
+
+                novo_planeta = pd.DataFrame(
+                    [
+                        {
+                            "Planeta": nome.strip(),
+                            "Tipo": tipo,
+                            "Distância do Sol (milhões km)": distancia,
+                            "Explorado": explorado
+                        }
+                    ]
+                )
+
+
+                st.session_state.tabela_planetas = (
+                    pd.concat(
+                        [
+                            st.session_state.tabela_planetas,
+                            novo_planeta
+                        ],
+                        ignore_index=True
+                    )
+                )
+
+
+                st.success(
+                    f"✅ {nome} adicionado com sucesso!"
+                )
+
+
+            else:
+
+                st.warning(
+                    "⚠️ Digite o nome do planeta."
+                )
+
+
+    # ========================================================
+    # ABA EDITAR
+    # ========================================================
+
+    with aba_editar:
+
+        st.subheader("✏️ Editar Dados")
+
+        st.info(
+            "Você pode alterar os dados diretamente na tabela."
+        )
+
+
+        tabela_editada = st.data_editor(
+            st.session_state.tabela_planetas,
+            num_rows="dynamic",
+            use_container_width=True,
+            hide_index=True,
+            key="editor_planetas"
+        )
+
+
+        if st.button(
+            "💾 Salvar Alterações",
+            use_container_width=True
+        ):
+
+            st.session_state.tabela_planetas = (
+                tabela_editada
+            )
+
+            st.success(
+                "✅ Alterações salvas com sucesso!"
+            )
+
+
+    # ========================================================
+    # ABA DOWNLOAD
+    # ========================================================
+
+    with aba_download:
+
+        st.subheader("📥 Exportar Dados")
+
+
+        # ----------------------------------------------------
+        # CONVERSÃO PARA CSV
+        # ----------------------------------------------------
+
+        csv = (
+            st.session_state
+            .tabela_planetas
+            .to_csv(
+                index=False
+            )
+            .encode("utf-8")
+        )
+
+
+        # ----------------------------------------------------
+        # BOTÃO DOWNLOAD
+        # ----------------------------------------------------
+
+        st.download_button(
+            label="📥 Baixar tabela em CSV",
+            data=csv,
+            file_name="planetas.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+
+
+        st.divider()
+
+
+        # ----------------------------------------------------
+        # LIMPAR TABELA
+        # ----------------------------------------------------
+
+        st.subheader("🗑️ Limpar Tabela")
+
+        st.warning(
+            "⚠️ Esta ação removerá todos os registros."
+        )
+
+
+        if st.button(
+            "🗑️ Limpar todos os dados",
+            use_container_width=True
+        ):
+
+            st.session_state.tabela_planetas = (
+                pd.DataFrame(
+                    columns=[
+                        "Planeta",
+                        "Tipo",
+                        "Distância do Sol (milhões km)",
+                        "Explorado"
+                    ]
+                )
+            )
+
+            st.success(
+                "✅ Tabela limpa com sucesso!"
+            )
+
+            st.rerun()
+
+
+# ============================================================
+# PERFIL DO USUÁRIO
+# ============================================================
+
+def secao_perfil():
+    """Exibe opções de perfil na barra lateral."""
+
+    st.sidebar.header("👤 Perfil do Usuário")
+
+
+    genero = st.sidebar.radio(
+        "Escolha o gênero:",
+        [
+            "Masculino",
+            "Feminino",
+            "Outro"
+        ]
+    )
+
+
+    st.sidebar.success(
+        f"Selecionado: {genero}"
+    )
+
+
+# ============================================================
+# MENU LATERAL
+# ============================================================
+
+def menu_lateral():
+    """Cria o menu principal da aplicação."""
+
+    st.sidebar.divider()
+
+    st.sidebar.header("🧭 Navegação")
+
+
+    escolha = st.sidebar.radio(
+        "Escolha uma seção:",
+        [
+            "📺 Mídias",
+            "🎮 Interatividade",
+            "📊 Tabelas"
+        ]
+    )
+
+
+    return escolha
+
+
+# ============================================================
+# FUNÇÃO PRINCIPAL
+# ============================================================
+
+def main():
+    """Coordena todas as seções da aplicação."""
+
+
+    # Configuração inicial
+
+    configurar_pagina()
+
+
+    # Perfil lateral
+
+    secao_perfil()
+
+
+    # Menu
+
+    escolha = menu_lateral()
+
+
+    # --------------------------------------------------------
+    # NAVEGAÇÃO
+    # --------------------------------------------------------
+
+    if escolha == "📺 Mídias":
+
+        secao_midia()
+
+
+    elif escolha == "🎮 Interatividade":
+
+        secao_controles()
+
+
+    elif escolha == "📊 Tabelas":
+
+        secao_tabelas()
+
+
+    # --------------------------------------------------------
+    # RODAPÉ
+    # --------------------------------------------------------
+
+    st.markdown("---")
+
+    st.caption(
+        "Aplicação desenvolvida com Python, Pandas e Streamlit 🚀"
+    )
+
+
+# ============================================================
+# EXECUÇÃO DO PROGRAMA
+# ============================================================
+
+if __name__ == "__main__":
+
+    main()
+
