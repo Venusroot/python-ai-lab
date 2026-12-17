@@ -1,0 +1,28 @@
+
+# Credenciais
+.streamlit/secrets.toml
+.env
+
+# Ambiente virtual
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Banco de dados
+data/*.db
+data/*.sqlite
+
+# Temporários
+*.tmp
+*.wav
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
